@@ -768,7 +768,7 @@ if (!sa) { dl(); return }          // Safari 탭 → 바로 다운로드(설정�
   감싸 상쇄하세요 (측정으로 확인함 — §0 규칙).
 - **`D2`** (증상) — `nausea, vomiting, bodyache, heat, diarrhea_s, constipation,
   muscle_pain, indigestion, fatigue, hives, cravings, headache, orthostatic,
-  brownDischarge, hunger, belch, other` (전부 손으로 그린 경로) · `anxiety, stress, depressed, breath, edema`
+  brownDischarge, hunger, belch, other` (전부 손으로 그린 경로) · `anxiety, stress, depressed, breath, tension, edema`
 
   **★2026-09-26 — `anxiety`/`stress`는 Material 원본을 그대로 쓰되 weight·배율만 맞춘다★**
   9/21엔 `sentiment_worried`/`sentiment_stressed`의 **filled** 변형을 썼는데, 다른 D2
@@ -799,13 +799,14 @@ if (!sa) { dl(); return }          // Safari 탭 → 바로 다운로드(설정�
     (구름+느낌표 / 마스크형 호흡기)이라 edema처럼 solid다. `svgpath(d).translate(0,960).scale(0.025)` 변환, 배율 1.0
     (bbox 폭 22·20 — 기존 얼굴 22.05와 맞음). 둘 다 `evenodd`에서 nonzero와 같은 모양으로 렌더됨을 확인.
     `depressed`는 정도(1~3) 있는 증상 배열에 추가. `breath`도 2026-10-03부터 정도 배열에 포함(사용자 요청).
+  - `tension`(긴장도) — 2026-12-17 신설(사용자 요청: 목·어깨·허리 근육 긴장·이 악물기). Material Symbols `compress` **rounded · 라인 · weight 300**을 변환 뒤 **(12,12) 중심 1.15배**(bbox 17.3×23.7, 막대 두께 ≈1.5 — stress·anxiety 얼굴 선과 맞춤. 1.0배는 옆 아이콘보다 작고 가늘어 보였음, 실렌더 비교). 정도 배열에 포함. 같은 날 `constipation`(변비)은 증상 목록에서 뺌(320일 동안 0회 — 배변은 별도 기록) — 아이콘 경로는 맵에 남겨 둠.
 
 ### 심각도(정도) 있는 증상은 하드코딩하지 말고 배열로
 
 `t.symptomLv`(1~3단계: 약함/보통/심함)는 처음엔 `restless`(하지불안)에만 붙어 있었는데,
 2026-09-26에 `anxiety`/`stress`/`edema`도 같은 방식을 쓰게 되면서 **네 곳**(체크 해제 시
 레벨 초기화 · 정도 패널 렌더 · 하루 요약 칩 라벨 · 전체기록 검색 라벨)의 `r.id==="restless"`
-하드코딩을 전부 배열 검사(`["restless","anxiety","stress","depressed","breath","edema"].includes(id)`) 또는
+하드코딩을 전부 배열 검사(`["restless","anxiety","stress","depressed","breath","tension","edema"].includes(id)`) 또는
 `(t.symptomLv||{})[id]` 형태의 범용 조회로 바꿨다. 정도 패널은 이제 **체크된 leveled 증상마다
 하나씩** `.map()`으로 그려진다(동시에 여러 개 체크해도 각자 독립된 패널 — 실렌더로 하지불안+
 스트레스+부종 3개를 같이 체크해 패널 3개가 각자 다른 상태로 동작함을 확인했다). **새로 정도가

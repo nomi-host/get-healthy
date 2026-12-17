@@ -730,6 +730,8 @@ if (!sa) { dl(); return }          // Safari 탭 → 바로 다운로드(설정�
 - 상단: 예전 `header{padding-top:max(44px,env(safe-area-inset-top))}`는 다이내믹 아일랜드 폰(인셋 ≈62pt)에서 햄버거가 **상태바 바로 아래**에 붙어, 홈 화면 앱(standalone)의 상단 스크롤 가장자리 효과(흐린 그라디언트)에 가려졌다(사용자 캡처). → `max(44px, calc(env(safe-area-inset-top) + 20px))`.
 - 하단: `nav{padding-bottom:env(...)}`는 홈 인디케이터 영역을 **nav의 흰 배경**으로 채워, 선택된 탭의 남색 칸 아래에 흰 띠가 생겼다. → nav 패딩 0, `nav>button{height:calc(52px + env(safe-area-inset-bottom)); padding-bottom:env(safe-area-inset-bottom)}`(border-box). 라벨 위치는 nav 위쪽 52px 안에서 그대로(중심 28.5px).
   → 같은 날 추가(사용자: "하단탭을 좀 아래로"): 인셋을 다 쓰면 탭이 높이 떠 보여 **인셋 − 14px**(최소 0)만 쓴다. `height:calc(52px + max(0px, env(safe-area-inset-bottom) - 14px))`, `padding-bottom` 같은 값. 인셋 34pt 기준 탭 높이 86→72, 라벨 중심이 화면 바닥에서 58.5→44.5px. 홈 인디케이터와 라벨 사이 여유는 남음.
+  → 다시 조정(사용자 캡처: "탭바가 너무 위로 길다"): `height:calc(44px + max(8px, env(safe-area-inset-bottom) - 18px))`, padding-bottom 같은 값. 인셋 34pt 기준 탭 높이 72→60, 라벨 중심이 바닥에서 44.5→36.5px.
+- 햄버거: 그라디언트 밖으로 내린 뒤에도 흐려 보였던 건 **색**(`T.hSub`, 회색 배경 위 옅은 회청색) 때문이었다. 주간기록은 `c.navy`(제목과 같은 색), 남색 헤더(전체기록·분석)는 `#fff`.
 - 검증: Chromium은 env()가 0이라 **env를 62px/34px로 바꾼 사본**을 띄워 전후 측정(메뉴 56→76px, 탭 버튼 바닥 840→874=화면 끝).
 
 ## 8. 남은 불일치 (backlog)

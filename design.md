@@ -733,6 +733,9 @@ if (!sa) { dl(); return }          // Safari 탭 → 바로 다운로드(설정�
   → 다시 조정(사용자 캡처: "탭바가 너무 위로 길다"): `height:calc(44px + max(8px, env(safe-area-inset-bottom) - 18px))`, padding-bottom 같은 값. 인셋 34pt 기준 탭 높이 72→60, 라벨 중심이 바닥에서 44.5→36.5px.
 - 햄버거: 그라디언트 밖으로 내린 뒤에도 흐려 보였던 건 **색**(`T.hSub`, 회색 배경 위 옅은 회청색) 때문이었다. 주간기록은 `c.navy`(제목과 같은 색), 남색 헤더(전체기록·분석)는 `#fff`.
 - **★홈 화면 앱(iOS) 상단 흐림은 상태바 아래로 꽤 내려온다★** (사용자 캡처 12/17): 위에서 약 90pt(인셋 62 + 약 30)에 있던 업데이트 배너 글자까지 흐려졌다. 그래서 ① 헤더 상단 여유를 인셋 + **40px**로(햄버거 아이콘 102~120px), ② **업데이트 배너를 화면 위가 아니라 하단 탭 바로 위**(좌우 12px, radius 16, 탭과 간격 11px)로 옮겼다. 상단 0~약 100pt에는 글자·버튼을 두지 말 것. 실제 흐림 범위는 브라우저로 재현되지 않으니 폰 캡처로 확인.
+  - **원인(웹 조사 2026-12-17)**: iOS 26(보고에 따라 26.1)부터 홈 화면 웹앱에서 `apple-mobile-web-app-status-bar-style=black-translucent`를 투명 상태바로 그리지 않고 **Liquid Glass 가장자리 흐림**을 덮는다. black-translucent가 있으면 **페이지가 무엇을 해도 흐림이 남는다**(WebKit 코드 분석). 흐림 띠는 위에서 **약 105pt**(인셋 62pt + 약 43pt, iOS 27.2 시뮬레이터 실측 보고). 출처: github.com/rexdotsh/ios-pwa-top-blur · github.com/autobrr/qui/issues/2520 · quran-app.online/en/blog/ios-status-bar-blur · WebKit bug 317153.
+  - **지금 조치**: 헤더 상단 = 인셋 + **48px**(아이콘 110~128px, 흐림 띠 아래). 세 탭 모두 측정(110px). ★측정할 땐 `serviceWorkers:"block"` 컨텍스트로 — 서비스워커가 이전 index.html을 내줘서 값이 틀리게 나온 적 있음★
+  - **근본 해결(보류 — 사용자 결정 필요)**: meta 태그를 지우면 상태바가 불투명해지고 맨 위 sticky 불투명 헤더 색으로 칠해져 흐림이 사라진다. 단 ① 태그는 **설치할 때 읽히므로 홈 화면 아이콘을 지우고 다시 추가**해야 하고(저장소·기록이 지워질 수 있음 — 먼저 백업), ② 그 뒤엔 `env(safe-area-inset-top)`이 0이 되고 100vh에 상태바가 포함되는 문제(WebKit 316008)가 있다.
 - 검증: Chromium은 env()가 0이라 **env를 62px/34px로 바꾼 사본**을 띄워 전후 측정(메뉴 56→76px, 탭 버튼 바닥 840→874=화면 끝).
 
 ## 8. 남은 불일치 (backlog)
